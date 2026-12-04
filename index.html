@@ -116,6 +116,35 @@ summary { font-size:1.1rem; font-weight:700; }
 /* Selected Hero count, visible only when collapsed. */
 .collapsed-hero-count{float:right;color:var(--muted);font-size:.9rem;font-weight:400;margin-left:.5rem}
 details[open] > summary > .collapsed-hero-count{display:none}
+
+/* Shared Game setup geometry across all three challenge trackers. */
+#setup { padding:17px; }
+#setup > h2 { margin:0; }
+#setup > form, #setup > .setup-options { margin:10px 0 0; }
+#setup > form { display:grid; gap:16px; }
+#setup .setup-options { display:grid; grid-template-columns: 220px 140px minmax(0,1fr); gap:16px; align-items:center; }
+#setup .setup-options > label { display:grid; gap:4px; margin:0; min-width:0; align-content:center; }
+#setup .setup-options > p { margin:0; color:var(--muted); }
+#setup .setup-life { padding-inline:16px; align-self:stretch; }
+#setup .setup-options input, #setup .setup-options select, #setup .setup-options button, #setup .primary { font:inherit; min-height:41px; padding:7px 11px; border-radius:7px; }
+#setup .setup-options select { width:100%; }
+#setup .setup-life input { width:100%; }
+#setup #drawCount { width:5rem; }
+#setup .setup-options .row { gap:8px; flex-wrap:nowrap; }
+#setup .hero-picker { margin:0; padding:0; }
+#setup > .hero-picker { margin-top:16px; }
+#setup .hero-picker p { margin:7px 0 0; color:var(--muted); }
+#setup #heroChoices, #setup #hero-choices { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,130px),1fr)); gap:10px; margin-top:10px; }
+#setup .hero-choice { display:flex; flex-direction:column; align-items:stretch; gap:6px; padding:7px; min-width:0; min-height:0; text-align:left; font-size:.9rem; font-weight:650; line-height:1.5; overflow-wrap:anywhere; border-radius:7px; }
+#setup .hero-choice > img, #setup .hero-choice > .card-art { display:block; width:100%; aspect-ratio:488/680; object-fit:contain; margin:0; border-radius:5px; }
+#setup .hero-choice > .card-art img { border-radius:5px; }
+#setup .hero-choice > :last-child { display:block !important; min-height:1.5em; font-size:.82rem; color:var(--gold,var(--ember)); }
+#setup .hero-choice > :last-child[hidden] { visibility:hidden; }
+#setup .primary { justify-self:start; font-weight:700; }
+#setup > .setup-actions { margin:16px 0 0; }
+@media(max-width:650px) { #setup .setup-options { grid-template-columns:minmax(0,1fr) 140px; gap:10px; } #setup .setup-options > p { grid-column:1/-1; } #setup .setup-life { border-right:0; padding-right:0; } }
+@media(max-width:390px) { #setup .setup-options { grid-template-columns:1fr; } #setup .setup-life { border:0; padding:0; } }
+
 </style>
 </head>
 <body>
@@ -124,11 +153,11 @@ details[open] > summary > .collapsed-hero-count{display:none}
 <div class="grid">
 <section id="setup">
 <h2>Game setup</h2>
-<form id="start" class="row">
+<form id="start" class="row"><div class="setup-options">
 <label>Opening turns<select name="opening"><option value="2">2 · Harder</option><option value="3" selected>3 · Standard</option><option value="4">4 · Easier</option></select></label>
 <label class="setup-life">Starting life<input name="life" type="number" min="1" value="20" required></label>
 <p>60-card Horde deck · shuffled at the start of each game</p>
-<fieldset class="hero-picker" aria-describedby="heroCount">
+</div><fieldset class="hero-picker" aria-describedby="heroCount">
 <legend>Choose Heroes</legend>
 <p id="heroCount" role="status">0 of 3 selected · optional</p>
 <div id="heroChoices"></div>
@@ -150,13 +179,16 @@ details[open] > summary > .collapsed-hero-count{display:none}
 <details data-game-panel open hidden><summary>Battle log</summary><ol id="log"></ol></details>
 <details data-game-panel open hidden><summary>Card gallery and deck counts</summary><div class="cards" id="deckGallery"></div></details>
 <details><summary>Challenge quick reference</summary>
-<ul>
-<li>Bring up to three different Heroes. The player can attack or target the Horde from the first turn.</li>
-<li>For each life the Horde would lose, mill one card. Artifact rewards trigger when those cards reach the graveyard from any zone.</li>
-<li>At the Horde’s precombat main phase, reveal two cards plus one for each artifact in play when that phase starts. Cast the revealed cards.</li>
-<li>Make choices for the Horde. Ignore its draws, discards, and impossible actions. Send Horde permanents to its graveyard if they would move to another zone besides its library.</li>
-<li>Win when the Horde has an empty library and zero creatures. Lose when your life reaches zero or you fail a required draw.</li>
-</ul><p><a href="https://scryfall.com/sets/tbth" target="_blank" rel="noopener noreferrer">Browse the full set on Scryfall</a></p></details>
+<ol class="list">
+  <li><strong>Set up.</strong> Shuffle the Horde deck. Begin with zero to three distinct Hero cards. Choose three opening turns for standard difficulty, two for harder or four for easier.</li>
+  <li><strong>Take your turns.</strong> Complete your opening turns before the Horde acts. You may attack it and target it as a player from the outset.</li>
+  <li><strong>Damage the Horde.</strong> The Horde has no life total. For every point of life it would lose, move one card from its library to its graveyard. Resolve Hero’s Rewards whenever its artifacts enter a graveyard, regardless of their previous zone.</li>
+  <li><strong>Take the Horde’s turn.</strong> At its precombat main phase, reveal and cast two cards, plus one per artifact already on its battlefield when that phase begins. Artifacts entering this turn add reveals starting next turn. Resolve spells and mandatory Minotaur attacks at the table.</li>
+  <li><strong>Apply special rules.</strong> Make decisions for the Horde. Disregard instructions to draw, discard or do anything impossible. Redirect its permanents to its graveyard if they would go somewhere other than its library or graveyard.</li>
+  <li><strong>Win or lose.</strong> Victory requires both an exhausted Horde library and no creatures under its control. You lose at zero or negative life, or when required to draw from an empty library.</li>
+</ol>
+<p><a href="https://mtg.wiki/page/Battle_the_Horde" target="_blank" rel="noopener noreferrer">Full challenge rules on MTG Wiki</a></p>
+<p><a href="https://scryfall.com/sets/tbth" target="_blank" rel="noopener noreferrer">Browse the full set on Scryfall</a></p></details>
 </div></main>
 <script>
 'use strict';
@@ -359,14 +391,7 @@ function advance() {
 }
 function cardTile(name, description) {
   const item = node('article', '', 'card ' + cards[name].type);
-  const art = node('a', 'View card on Scryfall');
-  const printedName = name.replaceAll('’', "'");
-  art.href = 'https://scryfall.com/search?q=' + encodeURIComponent('set:tbth !"' + printedName + '"');
-  if (name === 'Unquenchable Fury') art.href = 'https://scryfall.com/card/tbth/10/unquenchable-fury';
-  art.target = '_blank';
-  art.rel = 'noopener noreferrer';
-  art.setAttribute('aria-label', 'View ' + name + ' on Scryfall (opens in a new tab)');
-  item.append(node('h3', name), node('p', description ?? cards[name].text), art);
+  item.append(node('h3', name), node('p', description ?? cards[name].text));
   return item;
 }
 function cardArt(name, tapped = false, set = 'tbth') {
@@ -377,7 +402,7 @@ function cardArt(name, tapped = false, set = 'tbth') {
   art.decoding = 'async';
   art.referrerPolicy = 'no-referrer';
   art.onerror = () => {
-    frame.replaceChildren(node('p', set ? 'Card image unavailable. Use the Scryfall link below.' : 'Card image unavailable.'));
+    frame.replaceChildren(node('p', 'Card image unavailable.'));
   };
   const query = new URLSearchParams({
     exact: name.replaceAll('’', "'"),
