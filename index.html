@@ -135,8 +135,8 @@ details[open] > summary > .collapsed-hero-count{display:none}
 </fieldset>
 <button class="primary">Start game</button>
 </form></section>
-<details class="heroes-panel" open><summary>Heroes <span class="collapsed-hero-count" id="collapsed-hero-count">0 Heroes selected</span></summary><div class="cards" id="heroes"></div><p class="muted" id="no-heroes">No heroes selected.</p></details>
-<section class="turn-panel"><div class="turn-controls"><h2>Turn</h2>
+<details class="heroes-panel" data-game-panel open hidden><summary>Heroes <span class="collapsed-hero-count" id="collapsed-hero-count">0 Heroes selected</span></summary><div class="cards" id="heroes"></div><p class="muted" id="no-heroes">No heroes selected.</p></details>
+<section class="turn-panel" data-game-panel hidden><div class="turn-controls"><h2>Turn</h2>
 <p id="phase" role="status"></p><p id="hint"></p><p id="outcome" role="status"></p><div class="row"><button class="primary" id="advance">End player turn</button><button id="undo">Undo</button><button id="reset">New game</button></div></div>
 <div class="turn-resources">
 <div class="library-resources"><div><h3>Horde library</h3><strong class="stat" id="library">—</strong></div><div class="library-mill"><p id="millHint">Mill cards from the top of the Horde deck.</p><form id="mill" class="row"><label id="manualMill" hidden>Top card<select id="millCard"></select></label><button>Mill card</button></form></div></div>
@@ -145,10 +145,10 @@ details[open] > summary > .collapsed-hero-count{display:none}
 </section>
 <section id="resolution" hidden><h2>Resolve the Horde’s cards</h2><p id="resolutionInfo"></p><form id="reveal" class="row"><label>Revealed card<select id="revealCard"></select></label><button class="primary">Record reveal</button></form><div class="cards" id="revealed"></div></section>
 <section id="reward" hidden><h2>Hero’s rewards</h2><div id="rewardContent"></div></section>
-<section><h2>Horde battlefield</h2><p id="effects"></p><div class="cards" id="battlefield"></div></section>
-<details open><summary>Horde graveyard</summary><ol id="yard" aria-label="Horde graveyard, newest first"></ol><p id="yardEmpty">No cards in the Horde graveyard.</p></details>
-<details open><summary>Battle log</summary><ol id="log"></ol></details>
-<details open><summary>Card gallery and deck counts</summary><div class="cards" id="deckGallery"></div></details>
+<section data-game-panel hidden><h2>Horde battlefield</h2><p id="effects"></p><div class="cards" id="battlefield"></div></section>
+<details data-game-panel open hidden><summary>Horde graveyard</summary><ol id="yard" aria-label="Horde graveyard, newest first"></ol><p id="yardEmpty">No cards in the Horde graveyard.</p></details>
+<details data-game-panel open hidden><summary>Battle log</summary><ol id="log"></ol></details>
+<details data-game-panel open hidden><summary>Card gallery and deck counts</summary><div class="cards" id="deckGallery"></div></details>
 <details><summary>Challenge quick reference</summary>
 <ul>
 <li>Bring up to three different Heroes. The player can attack or target the Horde from the first turn.</li>
@@ -472,6 +472,9 @@ const steps = {
 };
 function render() {
   $('setup').hidden = !!game;
+  for (const panel of document.querySelectorAll('[data-game-panel]')) {
+    panel.hidden = !game;
+  }
   $('life').value = game?.life ?? '';
   $('library').textContent = game?.library ?? '—';
   $('outcome').textContent = game?.result ?? '';
