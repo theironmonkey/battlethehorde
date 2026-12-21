@@ -14,8 +14,8 @@ header{border-bottom:1px solid var(--line)}
 .header-wrap{width:min(100% - 32px,2240px);margin:auto;padding:20px 0 22px}
 @media(max-width:800px){.header-wrap{width:calc(100% - 24px)}}
 header p{margin:.45rem 0 0}
-h1,h2,h3{font-family:Georgia,serif;line-height:1.1;margin:0 0 .7rem}
-h1{font-family:Georgia,serif;font-size:clamp(2.7rem,6vw,5rem);font-weight:normal;margin:0;color:var(--ember);letter-spacing:-.045em}
+h1,h2,h3{font-family:system-ui,sans-serif;line-height:1.1;margin:0 0 .7rem}
+h1{font-family:system-ui,sans-serif;font-size:clamp(2.7rem,6vw,5rem);font-weight:normal;margin:0;color:var(--ember);letter-spacing:-.045em}
 h2{font-size:1.65rem}h3{font-size:1.13rem}
 p{margin:.45rem 0;color:var(--muted)}
 .grid{display:grid;grid-template-columns:repeat(12,1fr);gap:1rem}
@@ -42,9 +42,9 @@ input[type=number]{width:6.3rem}input[type=text]{width:min(16rem,100%)}
 #life{width:5.2rem;text-align:center;font-weight:700;color:var(--ember)}
 strong.stat{font-size:1.65rem;color:var(--ember)}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,225px),1fr));gap:.65rem;margin-top:.7rem}
-.card{border:1px solid var(--line);border-left:4px solid var(--ember);padding:.75rem;background:#1C1E23;border-radius:.4rem}
+.card{border:1px solid var(--line);padding:.75rem;background:#1C1E23;border-radius:.4rem}
 .hero-picker{width:100%;margin:0;padding:0;border:0;min-width:0}
-.hero-picker legend{font:700 1.13rem Georgia,serif;padding:0}
+.hero-picker legend{font:700 1.13rem system-ui,sans-serif;padding:0}
 #heroChoices{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,130px),1fr));gap:.65rem;margin-top:.65rem}
 .hero-choice{display:flex;flex-direction:column;text-align:left;padding:.45rem;font-size:.9rem;font-weight:650}
 .hero-choice .card-art{width:100%;margin-bottom:.4rem}
@@ -59,7 +59,7 @@ strong.stat{font-size:1.65rem;color:var(--ember)}
 .card-art img{display:block;width:100%;height:100%;object-fit:contain}
 .card-art.tapped img{width:71%;height:71%;transform:rotate(90deg)}
 .card-art p{padding:.75rem}
-.card.artifact{border-left-color:#D2B18D}.card p{font-size:.88rem}
+.card p{font-size:.88rem}
 .card button{font-size:.85rem;min-height:2.25rem;padding:.25rem .45rem}
 #phase,#outcome{color:var(--ember);font-weight:700}
 #outcome:empty{display:none}
@@ -81,7 +81,7 @@ summary{cursor:pointer;font-weight:700;color:var(--ember)}
 /* Match selected Heroes geometry across all three challenge trackers. */
 .heroes-panel{padding:1.1rem;border-radius:12px;min-width:0}
 .heroes-panel summary{font-size:1.1rem}
-#heroes .card{display:grid;align-content:start;gap:0;min-width:0;padding:.75rem;border-left:4px solid var(--ember);border-radius:.4rem}
+#heroes .card{display:grid;align-content:start;gap:0;min-width:0;padding:.75rem;border-radius:.4rem}
 #heroes .card-art{width:100%;aspect-ratio:488/680;margin:0 0 .7rem;background:transparent;border-radius:7px;min-width:0}
 #heroes .card-art img{border-radius:7px}
 #heroes .card h3{font-size:1.13rem;font-weight:700;line-height:1.1;margin:0 0 .7rem;overflow-wrap:anywhere}
@@ -102,14 +102,14 @@ summary{cursor:pointer;font-weight:700;color:var(--ember)}
 
 /* Shared typography across the three challenge trackers. */
 body { font:16px/1.5 system-ui,sans-serif; }
-h1,h2,h3 { font-family:Georgia,serif; font-weight:400; line-height:1.1; }
+h1,h2,h3 { font-family:system-ui,sans-serif; font-weight:400; line-height:1.1; }
 h1 { font-size:clamp(2.7rem,6vw,5rem); letter-spacing:-.045em; }
 h2 { font-size:1.65rem; }
 h3 { font-size:1.25rem; overflow-wrap:anywhere; }
 .card h3 { font-size:1.25rem; font-weight:400; }
 #heroes .card h3 { font-size:1.13rem; font-weight:700; }
 summary { font-size:1.1rem; font-weight:700; }
-.hero-picker legend { font:700 1.13rem Georgia,serif; }
+.hero-picker legend { font:700 1.13rem system-ui,sans-serif; }
 .hero-choice { font-size:.9rem; font-weight:650; }
 .primary { font-weight:700; }
 #phase,#outcome,#revealMsg { font-weight:400; }
@@ -148,6 +148,54 @@ details[open] > summary > .collapsed-hero-count{display:none}
 
 /* Center page title and subtitle. */
 header { text-align: center; }
+
+.playing {line-height:1.35}
+.playing .header-wrap{padding:8px 0 10px}
+.playing header h1{font-size:clamp(2rem,3vw,2.5rem)}
+.playing header p{display:none}
+.playing main{padding:10px 0 16px}
+.playing .grid,.turn-stack{gap:10px}
+.turn-stack{grid-column:span 8;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto;grid-auto-rows:1fr;min-width:0}
+.turn-stack>section{grid-column:1;min-width:0}
+.playing section,.playing details{padding:10px 12px;border-radius:10px;min-width:0}
+.playing h2{font-size:1.3rem;margin:0}
+.playing h3{font-size:1.05rem;margin:0 0 5px}
+.playing summary{font-size:1rem}
+.playing p{font-size:.875rem;margin:4px 0}
+.playing .row{gap:6px}
+.playing button,.playing input{padding:5px 9px;min-height:30px}
+.playing .turn-panel{gap:10px;align-content:center}
+.playing .turn-resources,.playing .library-resources{gap:10px}
+.playing .turn-resources>div{padding-left:10px}
+.playing .turn-controls .row{margin-top:7px}
+.playing #phase{color:var(--light)}
+.playing :is(#phase,#hint,#resolution h2,#resolutionInfo,#effects,section:has(>#battlefield) h2){display:inline}
+.playing :is(#hint,#effects,#resolutionInfo):not(:empty)::before{content:" - "}
+.playing .card button{min-height:28px;padding:4px 7px;font-size:.85rem}
+.playing #heroes,.playing #battlefield{gap:8px;margin-top:8px}
+.playing #heroes .card{padding:7px;gap:3px;grid-template-rows:144px minmax(2.2em,1fr) auto auto}
+.playing #heroes .card h3{font-size:.95rem;margin:0}
+.playing #heroes .card p,.playing #battlefield .card p{margin:0}
+.playing #battlefield{grid-template-columns:repeat(auto-fill,minmax(min(100%,160px),1fr))}
+.playing #battlefield>.card{padding:8px;min-width:0;display:flex;flex-direction:column;gap:5px}
+.playing #battlefield>.card h3{font-size:1rem;margin:0;overflow-wrap:anywhere}
+.playing #battlefield .row{margin-top:auto;gap:4px}
+.playing #battlefield>p{grid-column:1/-1}
+.playing #heroes .card-art,.playing #battlefield .card-art{width:100%;max-width:144px;aspect-ratio:1;height:auto;place-self:center;margin:0 auto;background:transparent;grid-template: minmax(0,1fr)/minmax(0,1fr)}
+.playing #battlefield .card-art{max-width:142px}
+.playing :is(#heroes,#battlefield) .card-art img{width:100%;height:100%;min-width:0;min-height:0}
+.playing #revealed{display:flex;gap:8px;overflow-x:auto;margin:7px 0 0;scrollbar-width:thin}
+.playing #revealed:empty{display:none}
+.playing #revealed .card{display:grid;flex:1 0 min(300px,100%);max-width:480px;min-width:0;grid-template-columns:min(34%,100px) minmax(0,1fr);grid-template-rows:auto 1fr auto;gap:4px 9px;padding:5px;overflow-wrap:anywhere}
+.playing #revealed .card-art{grid-area:1/1/4/2;width:100%;margin:0;align-self:center;grid-template:minmax(0,1fr)/minmax(0,1fr)}
+.playing #revealed .card>:not(.card-art){grid-column:2;margin:0}
+.playing #revealed h3{grid-row:1;font-size:.95rem}
+.playing #revealed button{grid-row:3}
+.playing #revealed p{grid-row:2;font-size:.82rem}
+.playing #reveal{margin-top:6px}
+@media(min-width:1101px){.playing .grid>details:not(.heroes-panel):not([open]){grid-column:span 3}}
+@media(max-width:1100px){.turn-stack,.playing .heroes-panel{grid-column:1/-1}.playing #heroes{grid-template-columns:repeat(3,minmax(0,195px))}}
+@media(max-width:480px){.playing #heroes .card{grid-template-rows:108px minmax(2.2em,1fr) auto auto;padding:5px}.playing #heroes .card-art{max-width:108px}}
 </style>
 </head>
 <body>
@@ -168,19 +216,20 @@ header { text-align: center; }
 <button class="primary">Start game</button>
 </form></section>
 <details class="heroes-panel" data-game-panel open hidden><summary>Heroes <span class="collapsed-hero-count" id="collapsed-hero-count">0 Heroes selected</span></summary><div class="cards" id="heroes"></div><p class="muted" id="no-heroes">No heroes selected.</p></details>
-<section class="turn-panel" data-game-panel hidden><div class="turn-controls"><h2>Turn</h2>
-<p id="phase" role="status"></p><p id="hint"></p><p id="outcome" role="status"></p><div class="row"><button class="primary" id="advance">End player turn</button><button id="undo">Undo</button><button id="reset">New game</button></div></div>
+<div class="turn-stack" data-game-panel hidden>
+<section class="turn-panel" data-game-panel hidden><div class="turn-controls"><h2 id="phase" role="status"></h2><p id="hint"></p><p id="outcome" role="status"></p><div class="row"><button class="primary" id="advance">End player turn</button><button id="undo">Undo</button><button id="reset">New game</button></div></div>
 <div class="turn-resources">
 <div class="library-resources"><div><h3>Horde library</h3><strong class="stat" id="library">—</strong></div><div class="library-mill"><p id="millHint">Mill cards from the top of the Horde deck.</p><form id="mill" class="row"><label id="manualMill" hidden>Top card<select id="millCard"></select></label><button>Mill card</button></form></div></div>
 <div><h3>Player life</h3><div class="row"><button id="lifeDown" aria-label="Lose 1 life">−1</button><input id="life" type="number" step="1" aria-label="Player life" placeholder="—"><button id="lifeUp" aria-label="Gain 1 life">+1</button></div></div>
 </div>
 </section>
 <section id="resolution" hidden><h2>Resolve the Horde’s cards</h2><p id="resolutionInfo"></p><form id="reveal" class="row"><label>Revealed card<select id="revealCard"></select></label><button class="primary">Record reveal</button></form><div class="cards" id="revealed"></div></section>
+</div>
 <section id="reward" hidden><h2>Hero’s rewards</h2><div id="rewardContent"></div></section>
 <section data-game-panel hidden><h2>Horde battlefield</h2><p id="effects"></p><div class="cards" id="battlefield"></div></section>
-<details data-game-panel open hidden><summary>Horde graveyard</summary><ol id="yard" aria-label="Horde graveyard, newest first"></ol><p id="yardEmpty">No cards in the Horde graveyard.</p></details>
-<details data-game-panel open hidden><summary>Battle log</summary><ol id="log"></ol></details>
-<details data-game-panel open hidden><summary>Card gallery and deck counts</summary><div class="cards" id="deckGallery"></div></details>
+<details data-game-panel hidden><summary>Horde graveyard</summary><ol id="yard" aria-label="Horde graveyard, newest first"></ol><p id="yardEmpty">No cards in the Horde graveyard.</p></details>
+<details data-game-panel hidden><summary>Battle log</summary><ol id="log"></ol></details>
+<details data-game-panel hidden><summary>Card gallery and deck counts</summary><div class="cards" id="deckGallery"></div></details>
 <details><summary>Challenge quick reference</summary>
 <ol class="list">
   <li><strong>Set up.</strong> Shuffle the Horde deck. Begin with zero to three distinct Hero cards. Choose three opening turns for standard difficulty, two for harder or four for easier.</li>
@@ -499,6 +548,7 @@ const steps = {
   end:['Start player turn', 'Resolve any remaining end-step effects.']
 };
 function render() {
+  document.body.classList.toggle("playing", !!game);
   $('setup').hidden = !!game;
   for (const panel of document.querySelectorAll('[data-game-panel]')) {
     panel.hidden = !game;
@@ -526,10 +576,10 @@ function render() {
     !!game.left ||
     !!(game.rewards.length && !game.rewards[0].remaining) ||
     !!(game.rewards[0]?.name === 'Altar of Mogis');
-  $('resolution').hidden = game?.phase !== 'main';
+  $('resolution').hidden = !game;
   $('reveal').hidden = !manualDeck || !game.left;
   $('reveal').querySelector('button').disabled = !active();
-  $('resolutionInfo').textContent = game?.left ? game.left + ' more to reveal.'
+  $('resolutionInfo').textContent = game?.phase !== 'main' ? 'No cards awaiting resolution.' : game?.left ? game.left + ' more to reveal.'
     : game?.revealed.length ? 'Select Cast on each card in the order you choose.' : 'All revealed cards are resolved.';
   $('revealed').replaceChildren(...(game?.revealed ?? []).map(card => {
     const tile = cardTile(card.name);
@@ -558,9 +608,7 @@ function render() {
       () => update(() => {card.tapped = !card.tapped;}), !active()));
     if (creature && game.phase === 'combat') controls.append(button(card.attacked ? 'Remove attacker' : 'Mark attacker',
       () => update(() => {card.attacked = !card.attacked; card.tapped = card.attacked;}), !active()));
-    controls.append(button('Graveyard', () => update(() => move(card)), !active()),
-      button('Library top', () => update(() => move(card, 'top')), !active()),
-      button('Library bottom', () => update(() => move(card, 'bottom')), !active()));
+    controls.append(button('Graveyard', () => update(() => move(card)), !active()));
     tile.prepend(cardArt(card.name, card.tapped));
     tile.append(controls);
     return tile;
